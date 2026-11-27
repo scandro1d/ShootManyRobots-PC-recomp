@@ -84,7 +84,8 @@ source\build_game.bat "C:\path\to\game" "C:\path\to\output"
 | `source\patches\` | This project's changes to XenonRecomp and Xenia, as diffs |
 
 This project's own code is under the MIT licence ([LICENSE](LICENSE)). See
-[THIRD_PARTY.md](THIRD_PARTY.md) for the third-party licences.
+[THIRD_PARTY.md](THIRD_PARTY.md) for the third-party licences.
+The licence does not cover Shoot Many Robots or any of its assets.
 
 ## Disclaimer
 This is a fan project, not affiliated with or endorsed by Demiurge Studios, Ubisoft or

@@ -19,8 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
-This licence covers this project's own code (the runtime, the Builder and the
-build scripts). Third-party code in tools/ keeps its own licence; see
-THIRD_PARTY.md. It does not cover Shoot Many Robots or any of its assets, which
-are not included and belong to their owners.
