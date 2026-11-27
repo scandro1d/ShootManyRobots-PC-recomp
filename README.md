@@ -72,19 +72,34 @@ source\build_game.bat "C:\path\to\game" "C:\path\to\output"
   e.g. `source\build_game.bat "<game>" "<output>" 4`.
 - If something else goes wrong, `builder_log.txt` has the full output.
 
-## What is in the zip
+## Building from this repository
+This repository holds the same source as the `source` folder in the release zip. Instead of
+the zip you can clone it (or use *Code > Download ZIP*), install the same requirements, and run:
+```
+build_game.bat "C:\path\to\game" "C:\path\to\output"
+```
+To build the Builder itself, run `builder\build_builder.bat` (it uses the C# compiler that
+comes with Windows); it puts `Builder.exe` in the `builder` folder. For development,
+`build_runtime.bat` rebuilds only the runtime after `build_game.bat` has run once.
+
+The build writes `build\` and `ppc\` (the game's recompiled code). They are made from your
+copy of the game, so they are ignored by git: never commit or share them.
+
+## Repository layout
+In the release zip these are inside the `source` folder, with `Builder.exe` next to it.
+
 | Path | What |
 |-|-|
-| `Builder.exe` | The builder (source: `source\builder\`) |
-| `source\build_game.bat` | The build script the Builder runs |
-| `source\runtime\` | The PC runtime: Xbox 360 kernel/system reimplementation, input, sound, settings, patches |
-| `source\config\` | Recompiler configuration for this game |
-| `source\tools\XenonRecomp\` | The recompiler ([hedge-dev/XenonRecomp](https://github.com/hedge-dev/XenonRecomp), with this project's changes) |
-| `source\tools\xenia-canary\` | Graphics and XMA audio code from [Xenia Canary](https://github.com/xenia-canary/xenia-canary) (with small changes) |
-| `source\patches\` | This project's changes to XenonRecomp and Xenia, as diffs |
+| `build_game.bat` | The build script the Builder runs |
+| `builder\` | The Builder (Windows Forms, C#) |
+| `runtime\` | The PC runtime: Xbox 360 kernel/system reimplementation, input, sound, settings, patches |
+| `config\` | Recompiler configuration for this game |
+| `tools\XenonRecomp\` | The recompiler ([hedge-dev/XenonRecomp](https://github.com/hedge-dev/XenonRecomp), with this project's changes) |
+| `tools\xenia-canary\` | Graphics and XMA audio code from [Xenia Canary](https://github.com/xenia-canary/xenia-canary) (with small changes) |
+| `patches\` | This project's changes to XenonRecomp and Xenia, as diffs |
 
 This project's own code is under the MIT licence ([LICENSE](LICENSE)). See
-[THIRD_PARTY.md](THIRD_PARTY.md) for the third-party licences.
+[THIRD_PARTY.md](THIRD_PARTY.md) for the third-party licences.
 The licence does not cover Shoot Many Robots or any of its assets.
 
 ## Disclaimer

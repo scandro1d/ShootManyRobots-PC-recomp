@@ -1,0 +1,17 @@
+# Build output and generated code at the repository root (made from your own copy of the
+# game - never commit these)
+/build/
+/ppc/
+# Game files and per-user files
+*.xex
+*.sar
+smr_game_path.txt
+smr_settings.toml
+smr.log
+/userdata/
+/ShootManyRobots/
+# Builder output
+/Builder.exe
+/builder/Builder.exe
+builder_log.txt
+*.zip

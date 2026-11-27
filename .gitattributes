@@ -1,0 +1,2 @@
+# Keep files byte-for-byte as committed (the .bat scripts need CRLF).
+* -text

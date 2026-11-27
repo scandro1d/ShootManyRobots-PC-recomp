@@ -1,0 +1,84 @@
+# XenonRecomp configuration for Shoot Many Robots (XBLA, title 584111FB)
+# All paths are relative to this file.
+
+[main]
+# build_game.bat writes these three paths into a copy of this file in build/recomp.
+file_path = "default.xex"
+out_directory_path = "../ppc"
+switch_table_file_path = "SMR_switch_tables.toml"
+
+# Optimizations: keep everything off until the recompilation runs correctly.
+skip_lr = false
+skip_msr = false
+ctr_as_local = false
+xer_as_local = false
+reserved_as_local = false
+cr_as_local = false
+non_argument_as_local = false
+non_volatile_as_local = false
+
+# Register save/restore helpers (found with tools/smr_find_helpers.py).
+restgprlr_14_address = 0x82601EB0
+savegprlr_14_address = 0x82601E60
+restfpr_14_address = 0x8260282C
+savefpr_14_address = 0x826027E0
+restvmx_14_address = 0x82607898
+savevmx_14_address = 0x82607600
+restvmx_64_address = 0x8260792C
+savevmx_64_address = 0x82607694
+
+# TODO: longjmp_address / setjmp_address once located (look for RtlUnwind callers).
+
+# BEGIN generated functions (tools/smr_switches.py)
+# Leaf functions with jump tables that have no .pdata entry.
+functions = [
+    { address = 0x821B6B00, size = 0x98 },
+    { address = 0x821E5750, size = 0x104 },
+    { address = 0x821F8308, size = 0x64 },
+    { address = 0x821F9FD8, size = 0x64 },
+    { address = 0x821FAB10, size = 0x60 },
+    { address = 0x821FBDB8, size = 0x68 },
+    { address = 0x8234B5C0, size = 0x4F0 },
+    { address = 0x823DB5A0, size = 0xD4 },
+    { address = 0x8245E698, size = 0x128 },
+    { address = 0x82472E90, size = 0xF0 },
+    { address = 0x82481860, size = 0xD8 },
+    { address = 0x8248DDC0, size = 0x98 },
+    { address = 0x8248E030, size = 0x13C },
+    { address = 0x82497CA8, size = 0x15C },
+    { address = 0x82497E08, size = 0x1EC },
+    { address = 0x82499200, size = 0x8C },
+    { address = 0x825E27B0, size = 0x184 },
+    { address = 0x826B4438, size = 0x270 },
+    { address = 0x826BF038, size = 0x124 },
+    { address = 0x826BF290, size = 0xD0 },
+    { address = 0x826F5010, size = 0xE0 },
+    { address = 0x8279E1A0, size = 0xFC },
+    { address = 0x827C8398, size = 0x784 },
+    { address = 0x827CEAF8, size = 0xDC },
+    { address = 0x827FAFF0, size = 0x1D4 },
+    { address = 0x8281E250, size = 0x154 },
+    { address = 0x8283F6E0, size = 0x174 },
+    { address = 0x82891EA0, size = 0xA4 },
+    { address = 0x82919298, size = 0x224 },
+    { address = 0x82935C48, size = 0x110 },
+    { address = 0x829D7DA0, size = 0x80 },
+    { address = 0x82AC6428, size = 0x68 },
+    { address = 0x82AC6490, size = 0x64 },
+    { address = 0x82AC64F8, size = 0x5C },
+    { address = 0x82AC6558, size = 0x198 },
+    { address = 0x82AC66F0, size = 0x16C },
+    { address = 0x82AF5E30, size = 0x8A8 },
+    { address = 0x82AF6708, size = 0x22C },
+    { address = 0x82AF6C20, size = 0x244 },
+    { address = 0x82AF6E68, size = 0xA4 },
+    { address = 0x82AF7680, size = 0x214 },
+    { address = 0x82AF7C68, size = 0x138 },
+    { address = 0x82AF80F8, size = 0x138 },
+    { address = 0x82C2BC10, size = 0x25C },
+]
+# END generated functions
+
+invalid_instructions = [
+    { data = 0x00000000, size = 4 }, # Padding
+]
